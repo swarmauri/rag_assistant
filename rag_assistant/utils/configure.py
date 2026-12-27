@@ -1,4 +1,3 @@
-from rag_assistant.RagAssistant import RagAssistant
 import argparse
 from typing import Dict, Any
 import os
@@ -9,7 +8,12 @@ import importlib.resources as pkg_resources
 
 def load_template():
     """Load the JSON template from the 'template' folder."""
-    with pkg_resources.open_text("template", "config_template.json") as f:
+    template = (
+        pkg_resources.files("rag_assistant")
+        .joinpath("template")
+        .joinpath("config_template.json")
+    )
+    with template.open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -28,6 +32,8 @@ def generate_config_yaml(output_path):
 
 
 def parse_arguments() -> argparse.Namespace:
+    from rag_assistant.RagAssistant import RagAssistant
+
     parser = argparse.ArgumentParser(
         description="Swarmauri Developer Assistant Command Line Tool"
     )

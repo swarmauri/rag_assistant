@@ -1,11 +1,9 @@
 import argparse
-from rag_assistant.gradio_ui import GradioUI
 from rag_assistant.utils.configure import (
     read_config_file,
     generate_config_json,
     generate_config_yaml,
 )
-from rag_assistant.RagAssistant import RagAssistant
 import sys
 
 
@@ -28,6 +26,8 @@ def launch_app(args) -> None:
     except FileNotFoundError as e:
         print(f"Error: {e}")
         sys.exit(1)
+
+    from rag_assistant.gradio_ui import GradioUI
 
     app = GradioUI(
         llm=args.provider_llm,
@@ -63,7 +63,7 @@ def main() -> None:
         "--provider_llm",
         type=str,
         required=True,
-        help=f"Your provider LLM: {' | '.join(RagAssistant.available_llms.keys())}",
+        help="Your provider LLM: openai | groq | mistral | gemini | anthropic",
     )
     launch_parser.add_argument(
         "-provider_model", "--provider_model", type=str, help="Your provider model"
